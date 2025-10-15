@@ -1,0 +1,105 @@
+<div class="pet-info-container">
+  <div class="container py-5">
+    <div class="row">
+      <!-- Listado de Mascotas -->
+      <div class="col-md-5 mb-4 mb-md-0">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Mis Mascotas</h3>
+            <button class="btn btn-sm btn-light" (click)="newPet()">
+              <i class="fas fa-plus me-1"></i> Nueva
+            </button>
+          </div>
+          
+          <div class="list-group list-group-flush">
+            <div *ngFor="let pet of pets" class="list-group-item list-group-item-action">
+              <div class="d-flex align-items-center">
+                <img [src]="pet.photoUrl" 
+                     alt="{{ pet.name }}"
+                     class="rounded-circle me-3 pet-thumbnail">
+                <div class="flex-grow-1">
+                  <h5 class="mb-1">{{ pet.name }}</h5>
+                  <small class="text-muted">{{ pet.breed }} • {{ pet.age }} años</small>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-sm btn-outline-primary" (click)="editPet(pet)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="deletePet(pet.id)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <div *ngIf="pets.length === 0" class="list-group-item text-center py-4 text-muted">
+              <i class="fas fa-paw fa-2x mb-2"></i>
+              <p>No tienes mascotas registradas</p>
+              <button class="btn btn-primary" (click)="newPet()">Agregar primera mascota</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Formulario de Registro/Edición -->
+      <div class="col-md-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ currentPetId ? 'Editar Mascota' : 'Registrar Nueva Mascota' }}</h3>
+          </div>
+          
+          <div class="card-body">
+            <form *ngIf="isEditing" [formGroup]="petForm" (ngSubmit)="savePet()">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="name" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="name" formControlName="name" required>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label for="age" class="form-label">Edad (años)</label>
+                  <input type="number" class="form-control" id="age" formControlName="age" required>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="breed" class="form-label">Raza</label>
+                <input type="text" class="form-control" id="breed" formControlName="breed" required>
+              </div>
+              
+              <div class="mb-3">
+                <label for="description" class="form-label">Descripción</label>
+                <textarea class="form-control" id="description" formControlName="description" rows="3"></textarea>
+              </div>
+              
+              <div class="mb-4">
+                <label for="photo" class="form-label">Foto de tu mascota</label>
+                <input type="file" class="form-control" id="photo" accept="image/*" (change)="onFileChange($event)">
+                <small class="text-muted">Formatos: JPG, PNG (Max 2MB)</small>
+              </div>
+              
+              <div class="text-center mb-3" *ngIf="petPhotoPreview">
+                <img [src]="petPhotoPreview" alt="Vista previa" class="img-thumbnail preview-image">
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary" [disabled]="!petForm.valid">
+                  {{ currentPetId ? 'Actualizar' : 'Guardar' }}
+                </button>
+                <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+            
+            <div *ngIf="!isEditing && pets.length > 0" class="text-center py-4">
+              <i class="fas fa-paw fa-3x text-muted mb-3"></i>
+              <h4>Selecciona una mascota para editar</h4>
+              <p class="text-muted">O agrega una nueva mascota con el botón "Nueva"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

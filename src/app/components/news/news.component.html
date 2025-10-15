@@ -1,0 +1,212 @@
+<div class="news-container">
+  <div class="container py-5">
+    <!-- Encabezado -->
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold">Noticias y Alertas</h1>
+      <p class="lead">Mantente informado sobre novedades y mascotas extraviadas</p>
+    </div>
+
+    <!-- Buscador -->
+    <div class="row mb-4">
+      <div class="col-md-8 mx-auto">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="searchTerm">
+          <button class="btn btn-primary" type="button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pestañas -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <ul class="nav nav-tabs nav-justified">
+          <li class="nav-item">
+            <button class="nav-link" [class.active]="activeTab === 'news'" (click)="switchTab('news')">
+              <i class="fas fa-newspaper me-2"></i> Novedades
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" [class.active]="activeTab === 'lost'" (click)="switchTab('lost')">
+              <i class="fas fa-paw me-2"></i> Mascotas Extraviadas
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Formulario para mascotas perdidas -->
+    <div class="row mb-4" *ngIf="showLostPetForm">
+      <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+          <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Reportar Mascota Perdida</h3>
+          </div>
+          <div class="card-body">
+            <form (submit)="submitLostPet()">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nombre de la mascota*</label>
+                  <input type="text" class="form-control" [(ngModel)]="newLostPet.petName" name="petName" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Raza*</label>
+                  <input type="text" class="form-control" [(ngModel)]="newLostPet.breed" name="breed" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Título del anuncio*</label>
+                <input type="text" class="form-control" [(ngModel)]="newLostPet.title" name="title" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Descripción*</label>
+                <textarea class="form-control" [(ngModel)]="newLostPet.content" name="content" rows="3" required></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Última ubicación vista*</label>
+                <input type="text" class="form-control" [(ngModel)]="newLostPet.location" name="location" required>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Correo de contacto*</label>
+                  <input type="email" class="form-control" [(ngModel)]="newLostPet.contact" name="contact" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Teléfono celular*</label>
+                  <input type="tel" class="form-control" [(ngModel)]="newLostPet.phone" name="phone" required>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Foto de la mascota</label>
+                <input type="file" class="form-control" (change)="onFileSelected($event)" accept="image/*">
+                <small class="text-muted">Formatos: JPG, PNG (Max 2MB)</small>
+                <div class="mt-2" *ngIf="newLostPet.image">
+                  <img [src]="newLostPet.image" class="img-thumbnail preview-image">
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" (click)="showLostPetForm = false">
+                  Cancelar
+                </button>
+                <button type="submit" class="btn btn-danger">
+                  <i class="fas fa-paw me-1"></i> Publicar Anuncio
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detalle de noticia/mascota -->
+    <div class="row" *ngIf="selectedNewsItem">
+      <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+          <div class="card-header" [ngClass]="{'bg-primary': selectedNewsItem.type === 'news', 'bg-danger': selectedNewsItem.type === 'lost'}">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3 class="mb-0 text-white">{{selectedNewsItem.title}}</h3>
+              <button class="btn btn-sm btn-light" (click)="backToList()">
+                <i class="fas fa-arrow-left"></i> Volver
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-4" *ngIf="selectedNewsItem.image">
+              <img [src]="selectedNewsItem.image" class="img-fluid rounded detail-image">
+            </div>
+            
+            <div *ngIf="selectedNewsItem.type === 'lost'">
+              <h4>Información de {{selectedNewsItem.petName}}</h4>
+              <p><strong>Raza:</strong> {{selectedNewsItem.breed}}</p>
+              <p><strong>Última ubicación:</strong> {{selectedNewsItem.location}}</p>
+              <p><strong>Fecha:</strong> {{selectedNewsItem.date | date:'mediumDate'}}</p>
+            </div>
+
+            <p class="card-text" style="white-space: pre-line;">{{selectedNewsItem.fullContent || selectedNewsItem.content}}</p>
+
+            <div *ngIf="selectedNewsItem.type === 'lost'" class="contact-box mt-4 p-3">
+              <h5>Información de contacto:</h5>
+              <p><i class="fas fa-envelope me-2"></i> {{selectedNewsItem.contact}}</p>
+              <p><i class="fas fa-phone me-2"></i> {{selectedNewsItem.phone}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listado principal -->
+    <div class="row" *ngIf="!selectedNewsItem && !showLostPetForm">
+      <div class="col-lg-8 mx-auto">
+        <!-- Botón para agregar mascota perdida -->
+        <div class="d-flex justify-content-end mb-3" *ngIf="activeTab === 'lost'">
+          <button class="btn btn-danger" (click)="showLostPetForm = true">
+            <i class="fas fa-plus me-1"></i> Reportar Mascota Perdida
+          </button>
+        </div>
+
+        <!-- Mensaje cuando no hay resultados -->
+        <div *ngIf="filteredItems.length === 0" class="text-center py-5">
+          <i class="fas fa-inbox fa-3x mb-3 text-muted"></i>
+          <h4>No hay {{activeTab === 'news' ? 'noticias' : 'mascotas extraviadas'}} para mostrar</h4>
+          <button *ngIf="activeTab === 'lost'" class="btn btn-danger mt-3" (click)="showLostPetForm = true">
+            <i class="fas fa-paw me-1"></i> Reportar la primera mascota
+          </button>
+        </div>
+
+        <!-- Listado de items -->
+        <div class="news-list">
+          <div *ngFor="let item of filteredItems" class="card mb-4 shadow-sm" (click)="showDetails(item)">
+            <div class="row g-0">
+              <div class="col-md-4" *ngIf="item.image">
+                <img [src]="item.image" class="img-fluid rounded-start h-100" [alt]="item.title">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <h3 class="card-title">{{item.title}}</h3>
+                    <span class="badge" 
+                          [class.bg-primary]="item.type === 'news'"
+                          [class.bg-danger]="item.type === 'lost'">
+                      {{item.type === 'news' ? 'Novedad' : 'Extraviado'}}
+                    </span>
+                  </div>
+                  
+                  <div *ngIf="item.type === 'lost'">
+                    <p><strong>Nombre:</strong> {{item.petName}}</p>
+                    <p><strong>Raza:</strong> {{item.breed}}</p>
+                  </div>
+                  
+                  <p class="card-text">{{item.content}}</p>
+                  
+                  <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                      <i class="far fa-calendar-alt me-1"></i>
+                      {{item.date | date:'mediumDate'}}
+                    </small>
+                    <button class="btn btn-sm" 
+                            [class.btn-outline-primary]="item.type === 'news'"
+                            [class.btn-outline-danger]="item.type === 'lost'">
+                      {{item.type === 'news' ? 'Leer más' : 'Ver detalles'}}
+                    </button>
+                  </div>
+
+                  <div *ngIf="item.type === 'lost'" class="contact-info mt-2">
+                    <small><i class="fas fa-envelope me-1"></i> {{item.contact}}</small><br>
+                    <small><i class="fas fa-phone me-1"></i> {{item.phone}}</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

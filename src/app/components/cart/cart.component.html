@@ -1,0 +1,85 @@
+<div class="container py-4">
+  <h2 class="mb-4">
+    <i class="fas fa-shopping-cart me-2"></i>Tu Carrito
+  </h2>
+
+  <div *ngIf="cartService.getCartItems().length > 0; else emptyCart">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Producto</th>
+            <th class="text-end">Precio Unitario</th>
+            <th class="text-center">Cantidad</th>
+            <th class="text-end">Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of cartService.getCartItems()">
+            <td>
+              <div class="d-flex align-items-center">
+                <img [src]="'assets/images/' + item.imageFile" 
+                     [alt]="item.name"
+                     class="img-thumbnail me-3"
+                     style="width: 80px; height: 80px; object-fit: contain;">
+                <div>
+                  <h6 class="mb-1">{{item.name}}</h6>
+                  <small *ngIf="item.color" class="text-muted">Color: {{item.color}}</small>
+                </div>
+              </div>
+            </td>
+            <td class="text-end">${{item.price.toFixed(2)}}</td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center align-items-center">
+                <button class="btn btn-sm btn-outline-secondary" 
+                        (click)="decreaseQuantity(item)">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span class="mx-2">{{item.quantity}}</span>
+                <button class="btn btn-sm btn-outline-secondary" 
+                        (click)="increaseQuantity(item)">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </td>
+            <td class="text-end">${{(item.price * item.quantity).toFixed(2)}}</td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-danger" 
+                      (click)="cartService.removeFromCart(item.id)">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="text-end fw-bold">Total:</td>
+            <td class="text-end fw-bold">${{cartService.getTotalPrice().toFixed(2)}}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <a routerLink="/products" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Seguir Comprando
+      </a>
+      <button class="btn btn-success" routerLink="/checkout">
+        <i class="fas fa-credit-card me-2"></i>Pagar Ahora
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="alert alert-info text-center py-5">
+      <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+      <h4>Tu carrito está vacío</h4>
+      <p class="mb-4">Agrega productos para continuar</p>
+      <a routerLink="/products" class="btn btn-primary">
+        <i class="fas fa-store me-2"></i>Ver Productos
+      </a>
+    </div>
+  </ng-template>
+</div>

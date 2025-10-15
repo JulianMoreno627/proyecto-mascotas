@@ -1,0 +1,89 @@
+.hero-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #212529;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: #495057;
+  }
+
+  .hero-image {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+}
+
+.features-section {
+  .feature-card {
+    background: white;
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    color: #0d6efd;
+  }
+}
+
+.testimonials-section {
+  .testimonial-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  }
+
+  .testimonial-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+  }
+}
+
+.cta-section {
+  background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+
+  h2 {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 3rem 0;
+
+    .hero-title {
+      font-size: 2.2rem;
+    }
+
+    .hero-buttons {
+      .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 1rem;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<div class="container py-5">
+  <h1 class="text-center mb-5">Productos para tu mascota</h1>
+  
+  <div *ngIf="products.length > 0" class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let product of products">
+      <div class="card h-100 shadow-sm">
+        <!-- Imagen del producto - Versión mejorada -->
+        <img 
+          [src]="'assets/images/' + product.imageFile" 
+          class="card-img-top p-3 img-product" 
+          [alt]="product.name"
+          (error)="handleImageError($event)"
+          style="height: 200px; object-fit: contain;"
+        >
+        
+        <!-- Cuerpo de la tarjeta (manteniendo tu estructura) -->
+        <div class="card-body">
+          <h5 class="card-title text-primary">{{product.name}}</h5>
+          <p class="card-text">{{product.description}}</p>
+          
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">
+              <strong>Precio:</strong> ${{product.price.toFixed(2)}}
+            </li>
+            <li *ngIf="product.color" class="list-group-item">
+              <strong>Color:</strong> {{product.color}}
+            </li>
+            <li class="list-group-item">
+              <strong>Categoría:</strong> {{product.category}}
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Footer de la tarjeta (manteniendo tu estructura) -->
+        <div class="card-footer bg-transparent border-top-0">
+          <button class="btn btn-primary w-100" (click)="addToCart(product)">
+            <i class="fas fa-cart-plus me-2"></i>Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="products.length === 0" class="alert alert-warning text-center">
+    No hay productos disponibles en este momento.
+  </div>
+</div>

@@ -1,0 +1,36 @@
+.navbar {
+  padding: 1rem 0;
+  border-bottom: none !important;
+  outline: none !important;
+
+  .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    &:focus {
+      outline: none !important;
+    }
+  }
+
+  .navbar-nav {
+    .nav-item {
+      border: none !important;
+      outline: none !important;
+
+      .nav-link {
+        padding: 0.5rem 1rem;
+        &:focus {
+          outline: none !important;
+          box-shadow: none !important;
+        }
+      }
+    }
+  }
+
+  .navbar-toggler {
+    border: none !important;
+    outline: none !important;
+    &:focus {
+      box-shadow: none !important;
+    }
+  }
+}
